@@ -18,7 +18,7 @@ namespace Payroll.Domain.Employees
         public string Email { get; private set; } = string.Empty;
         public string JobTitle { get; private set; } = string.Empty;
         public string Department { get; private set; } = string.Empty;
-        public DateOnly HireDate { get; private set; }
+        public DateOnly? HireDate { get; private set; }
         public decimal BaseMonthlySalary { get; private set; }
         public EmployeeStatus Status { get; private set; }
 
@@ -32,7 +32,7 @@ namespace Payroll.Domain.Employees
             string? email,
             string? jobTitle,
             string? department,
-            DateOnly hireDate,
+            DateOnly? hireDate,
             decimal baseMonthlySalary,
             EmployeeStatus status,
             DateOnly today)
@@ -47,7 +47,7 @@ namespace Payroll.Domain.Employees
             string? email,
             string? jobTitle,
             string? department,
-            DateOnly hireDate,
+            DateOnly? hireDate,
             decimal baseMonthlySalary,
             EmployeeStatus status,
             DateOnly today)
@@ -60,7 +60,7 @@ namespace Payroll.Domain.Employees
             string? email,
             string? jobTitle,
             string? department,
-            DateOnly hireDate,
+            DateOnly? hireDate,
             decimal baseMonthlySalary,
             EmployeeStatus status,
             DateOnly today)
@@ -72,10 +72,7 @@ namespace Payroll.Domain.Employees
             var validJobTitle = RequireText(errors, "jobTitle", "Job title", jobTitle, JobTitleMaxLength);
             var validDepartment = RequireText(errors, "department", "Department", department, DepartmentMaxLength);
 
-            if (hireDate > today)
-            {
-                errors.Add("hireDate", "Hire date cannot be in the future.");
-            }
+            var validHireDate = RequireHireDate(errors, hireDate, today);
 
             if (baseMonthlySalary <= 0)
             {
@@ -97,7 +94,21 @@ namespace Payroll.Domain.Employees
             BaseMonthlySalary = baseMonthlySalary;
             Status = status;
         }
+        private static DateOnly RequireHireDate(ValidationErrors errors, DateOnly? hireDate, DateOnly today)
+        {
+            if (hireDate is null)
+            {
+                errors.Add("hireDate", "Hire date is required.");
+                return default;
+            }
 
+            if (hireDate.Value > today)
+            {
+                errors.Add("hireDate", "Hire date cannot be in the future.");
+            }
+
+            return hireDate.Value;
+        }
         private static string RequireText(
             ValidationErrors errors, string field, string label, string? value, int maxLength)
         {

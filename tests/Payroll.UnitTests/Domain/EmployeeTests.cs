@@ -174,5 +174,15 @@ namespace Payroll.UnitTests
 
             Assert.Equal("Radwa Ahmed", employee.FullName);
         }
+
+        [Fact]
+        public void Create_WithoutHireDate_Fails()
+        {
+            var errors = ErrorsOf(() => Employee.Create(
+                "Radwa Ahmed", "radwa@example.com", "Developer", "IT",
+                null, 10_000m, EmployeeStatus.Active, Today));
+
+            Assert.Contains("hireDate", errors.Keys);
+        }
     }
 }

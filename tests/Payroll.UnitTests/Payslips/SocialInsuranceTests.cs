@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Payroll.UnitTests.Domain.Payslips
+namespace Payroll.UnitTests.Payslips
 {
     public class SocialInsuranceTests
     {
