@@ -1,0 +1,595 @@
+@use 'sass:color';
+$primary: #7c3aed;
+$primary-dark: #5b21b6;
+$primary-soft: #f1e9ff;
+$danger: #dc2626;
+$danger-soft: #fee2e2;
+$success: #15803d;
+$success-soft: #dcfce7;
+$text: #1e1b2e;
+$muted: #6b6880;
+$border: #e6e1f2;
+$bg: #f6f3fd;
+$radius: 14px;
+$shadow: 0 10px 30px -12px rgba(91, 33, 182, 0.25);
+
+@mixin control {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid $border;
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+    color: $text;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+        outline: none;
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, 0.18);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: $text;
+    background: linear-gradient(180deg, #ede4ff 0, $bg 280px) no-repeat, $bg;
+    min-height: 100vh;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.icon {
+    flex-shrink: 0;
+}
+
+// ---------- Layout ----------
+.app-header {
+    background: linear-gradient(135deg, $primary-dark, $primary 60%, #a855f7);
+    box-shadow: 0 6px 20px -8px rgba($primary-dark, 0.6);
+
+    &__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem;
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+    }
+
+    &__logo {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    &__subtitle {
+        margin: 0.3rem 0 0;
+        color: $muted;
+    }
+}
+
+.card {
+    background: #fff;
+    border: 1px solid $border;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    padding: 1.25rem;
+}
+
+// ---------- Buttons ----------
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &--primary {
+        color: #fff !important;
+        background: linear-gradient(135deg, $primary, #9333ea) !important;
+        box-shadow: 0 8px 18px -8px rgba($primary, 0.7);
+    }
+
+    &--outline {
+        color: $text;
+        background: #fff;
+        border-color: $border;
+
+        &:hover:not(:disabled) {
+            border-color: $primary;
+            color: $primary;
+        }
+    }
+
+    &--soft {
+        color: $primary-dark;
+        background: $primary-soft;
+
+        &:hover:not(:disabled) {
+            background: color.adjust($primary-soft, $lightness: -4%);
+        }
+    }
+
+    &--danger {
+        color: $danger;
+        background: $danger-soft;
+
+        &:hover:not(:disabled) {
+            background: color.adjust($danger-soft, $lightness: -4%);
+        }
+    }
+
+    &--small {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+    }
+}
+
+// ---------- Filters ----------
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.search-input {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 340px;
+
+    .icon {
+        position: absolute;
+        left: 0.8rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $muted;
+    }
+
+    input {
+        @include control;
+        width: 100%;
+        padding-left: 2.4rem;
+    }
+}
+
+// ---------- Table ----------
+.table-wrap {
+    max-height: 60vh;
+    overflow: auto;
+    border: 1px solid $border;
+    border-radius: 12px;
+
+    &--loading {
+        opacity: 0.6;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th,
+    td {
+        padding: 0.8rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid $border;
+        vertical-align: middle;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: $primary-soft;
+        color: $primary-dark;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        transition: background 0.12s;
+
+        &:hover {
+            background: #faf7ff;
+        }
+
+        &:last-child td {
+            border-bottom: 0;
+        }
+    }
+
+    .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+        white-space: nowrap;
+    }
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    &__name {
+        font-weight: 600;
+    }
+
+    &__email {
+        font-size: 0.82rem;
+        color: $muted;
+    }
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $primary, #c084fc);
+}
+
+.chip {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 8px;
+    background: $primary-soft;
+    color: $primary-dark;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    &--active {
+        background: $success-soft;
+        color: $success;
+    }
+
+    &--inactive {
+        background: #eceaf3;
+        color: $muted;
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.list-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $muted;
+
+    button {
+        @include control;
+        cursor: pointer;
+        font-weight: 600;
+
+        &:hover:not(:disabled) {
+            border-color: $primary;
+            color: $primary;
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.summary,
+.empty {
+    color: $muted;
+}
+
+.empty {
+    padding: 1.5rem 0;
+    text-align: center;
+}
+
+.banner {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    margin: 0 0 1rem;
+
+    &--error {
+        background: $danger-soft;
+        border: 1px solid #fecaca;
+        color: $danger;
+    }
+}
+
+// ---------- Form ----------
+.form {
+    max-width: 560px;
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid $border;
+    border-radius: $radius;
+    box-shadow: $shadow;
+
+    &__actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+    }
+}
+
+.button {
+    @extend .btn;
+    @extend .btn--outline;
+}
+
+.button--primary {
+    @extend .btn--primary;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+
+    label {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    input,
+    select {
+        @include control;
+    }
+
+    &--invalid input,
+    &--invalid select {
+        border-color: $danger;
+    }
+
+    &__error {
+        color: $danger;
+        font-size: 0.85rem;
+    }
+}
+
+// ---------- Payslip ----------
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: $primary-dark;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.month-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    label {
+        font-weight: 600;
+    }
+
+    input {
+        @include control;
+    }
+}
+
+.payslip {
+    max-width: 780px;
+    background: #fff;
+    border: 1px solid $border;
+    border-radius: 18px;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    &__hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: 1.75rem;
+        color: #fff;
+        background: linear-gradient(135deg, $primary-dark, $primary 55%, #a855f7);
+
+        h2 {
+            margin: 0.15rem 0;
+            font-size: 1.6rem;
+        }
+    }
+
+    &__label {
+        margin: 0;
+        font-size: 0.8rem;
+        opacity: 0.85;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    &__month {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    &__net {
+        text-align: right;
+
+        strong {
+            display: block;
+            font-size: 2.2rem;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    &__body {
+        padding: 1.5rem;
+    }
+
+    &__summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+
+        div {
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            background: $bg;
+        }
+
+        span {
+            display: block;
+            font-size: 0.8rem;
+            color: $muted;
+        }
+
+        strong {
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+    }
+
+    &__card {
+        padding: 1rem 1.15rem;
+        border: 1px solid $border;
+        border-radius: 12px;
+        border-top-width: 4px;
+
+        &--earning {
+            border-top-color: $success;
+        }
+
+        &--deduction {
+            border-top-color: $danger;
+        }
+
+        h3 {
+            margin: 0 0 0.6rem;
+            font-size: 1rem;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.45rem 0;
+            border-bottom: 1px dashed $border;
+        }
+    }
+
+    &__none {
+        color: $muted;
+    }
+
+    &__total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.7rem;
+        font-weight: 700;
+    }
+}
+
+@media print {
+    .app-header,
+    .back-link,
+    .month-picker {
+        display: none;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .payslip {
+        box-shadow: none;
+    }
+}
