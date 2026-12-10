@@ -18,7 +18,10 @@ namespace Payroll.Infrastructure.Persistence
             services.AddDbContext<PayrollDbContext>(options => options.UseSqlServer(connectionString));
             services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<PayrollDbContext>());
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-
+            services.Configure<Authentication.JwtSettings>(configuration.GetSection(Authentication.JwtSettings.SectionName));
+            services.AddSingleton<IPasswordHasher, Authentication.IdentityPasswordHasher>();
+            services.AddSingleton<ITokenGenerator, Authentication.JwtTokenGenerator>();
+            services.AddScoped<IUserRepository, UserRepository>();
             return services;
         }
     }

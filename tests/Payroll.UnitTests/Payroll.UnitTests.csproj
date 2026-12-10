@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Payroll.Application\Payroll.Application.csproj" />
     <ProjectReference Include="..\..\src\Payroll.Domain\Payroll.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Payroll.Api\Payroll.Api.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,7 @@
-﻿using Payroll.Application.Abstractions;
+﻿using Microsoft.EntityFrameworkCore;
+using Payroll.Application.Abstractions;
 using Payroll.Domain.Employees;
-using Microsoft.EntityFrameworkCore;
+using Payroll.Domain.Users;
 using System.Reflection.Emit;
 using System.Text;
 
@@ -10,7 +11,7 @@ namespace Payroll.Infrastructure.Persistence
        : DbContext(options), IUnitOfWork
     {
         public DbSet<Employee> Employees => Set<Employee>();
-
+        public DbSet<User> Users => Set<User>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(PayrollDbContext).Assembly);

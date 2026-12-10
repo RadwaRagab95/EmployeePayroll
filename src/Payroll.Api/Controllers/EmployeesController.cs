@@ -1,15 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Payroll.Api.Authorization;
 using Payroll.Application;
 using Payroll.Application.Common;
 using Payroll.Application.Employees;
-using Payroll.Application.Payslips;
 
 namespace Payroll.Api
 {
     [ApiController]
     [Route("api/employees")]
     [Produces("application/json")]
-    public sealed class EmployeesController(IEmployeeService employees, IPayslipService payslips) : ControllerBase
+    [Authorize(Policy = Policies.HrOnly)]
+    public sealed class EmployeesController(IEmployeeService employees) : ControllerBase
     {
         [HttpGet]
         public async Task<ActionResult<PagedResult<EmployeeDto>>> List(
@@ -40,9 +42,5 @@ namespace Payroll.Api
             return NoContent();
         }
 
-        [HttpGet("{id:guid}/payslip")]
-        public async Task<ActionResult<PayslipDto>> GetPayslip(
-            Guid id, [FromQuery] string? month, CancellationToken cancellationToken) =>
-            Ok(await payslips.GetAsync(id, month, cancellationToken));
     }
 }

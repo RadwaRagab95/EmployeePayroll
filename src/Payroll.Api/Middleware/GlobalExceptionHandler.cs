@@ -21,6 +21,7 @@ namespace Payroll.Api
                     Detail = validation.Message
                 },
                 NotFoundException => Create(StatusCodes.Status404NotFound, "Resource not found", exception.Message),
+                InvalidCredentialsException => Create(StatusCodes.Status401Unauthorized, "Unauthorized", exception.Message),
                 ConflictException => Create(StatusCodes.Status409Conflict, "Conflict", exception.Message),
                 BusinessRuleException => Create(StatusCodes.Status422UnprocessableEntity, "Business rule violated", exception.Message),
                 DbUpdateException => Create(StatusCodes.Status409Conflict, "Conflict", "The change conflicts with existing data."),

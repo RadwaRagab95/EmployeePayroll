@@ -1,8 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Payroll.Application.Employees;
-using Payroll.Application.Payslips;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Payroll.Application.Auth;
+using Payroll.Application.Employees;
+using Payroll.Application.Payslips;
 using Payroll.Application.Settings;
 
 namespace Payroll.Application
@@ -15,7 +16,7 @@ namespace Payroll.Application
 
             services.AddScoped<IEmployeeService, EmployeeService>();
             services.AddScoped<IPayslipService, PayslipService>();
-
+            services.AddScoped<IAuthService, AuthService>();
             services.AddSingleton(provider =>
                 PayslipCalculatorFactory.Create(provider.GetRequiredService<IOptions<PayrollSettings>>().Value));
 
