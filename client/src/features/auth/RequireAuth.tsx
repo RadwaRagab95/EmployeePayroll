@@ -1,0 +1,12 @@
+import { Navigate, Outlet } from 'react-router-dom';
+import type { UserRole } from '../../api/types';
+import { useAuth } from './AuthContext';
+
+export function RequireAuth({ role }: { role?: UserRole }) {
+    const { session } = useAuth();
+
+    if (!session) return <Navigate to="/login" replace />;
+    if (role && session.role !== role) return <Navigate to="/" replace />;
+
+    return <Outlet />;
+}

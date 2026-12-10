@@ -7,7 +7,7 @@ import { ErrorBanner } from '../../components/ErrorBanner';
 import { PrintIcon } from '../../components/Icons';
 import { todayIso } from '../../shared/dates';
 import { formatMoney } from '../../shared/format';
-
+import { useAuth } from '../auth/AuthContext';
 interface LinesCardProps {
     title: string;
     lines: PayrollLine[];
@@ -41,6 +41,7 @@ function LinesCard({ title, lines, total, variant }: LinesCardProps) {
 }
 
 export function PayslipPage() {
+    const { session } = useAuth();
     const { id } = useParams<{ id: string }>();
     const [month, setMonth] = useState(() => todayIso().slice(0, 7));
     const [payslip, setPayslip] = useState<Payslip | null>(null);
@@ -69,9 +70,11 @@ export function PayslipPage() {
 
     return (
         <section>
-            <Link className="back-link" to="/">
-                &larr; Back to employees
-            </Link>
+            {session?.role === 'HR' && (
+                <Link className="back-link" to="/">
+                    &larr; Back to employees
+                </Link>
+            )}
 
             <div className="page-header">
                 <h1>Payslip</h1>

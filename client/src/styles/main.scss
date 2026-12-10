@@ -593,3 +593,39 @@ table {
         box-shadow: none;
     }
 }
+.app-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-header__user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.app-header__role {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.login-card {
+    max-width: 420px;
+    margin: 3rem auto 0;
+}
+
+.login-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    .btn {
+        justify-content: center;
+    }
+}

@@ -45,3 +45,18 @@ export interface Payslip {
     totalDeductions: number;
     netSalary: number;
 }
+
+export type UserRole = 'HR' | 'Employee';
+
+export interface Credentials {
+    email: string;
+    password: string;
+}
+
+export interface Session {
+    token: string;
+    expiresAt: string;
+    email: string;
+    role: UserRole;
+    employeeId: string | null;
+}
